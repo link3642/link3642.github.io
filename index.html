@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Una pregunta 💗</title>
+
+  <!-- Fuentes editoriales: Cormorant Garamond (serif) + Manrope (sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --crema: #faf6f0;
+      --crema-oscuro: #f0e9de;
+      --borgoña: #5c1a2b;
+      --borgoña-suave: #8b3a4a;
+      --texto: #3a2e2a;
+      --oro: #c9a227;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 300;
+      background-color: var(--crema);
+      background-image: radial-gradient(var(--crema-oscuro) 0.8px, transparent 0.8px);
+      background-size: 18px 18px;
+      padding: 24px;
+      color: var(--texto);
+    }
+
+    .tarjeta {
+      background-color: #fffdf9;
+      padding: clamp(36px, 9vw, 60px) clamp(28px, 7vw, 52px);
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+      border: 1px solid var(--crema-oscuro);
+      border-top: 4px solid var(--borgoña);
+      box-shadow: 0 2px 0 rgba(92, 26, 43, 0.06);
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: clamp(2rem, 8vw, 2.8rem);
+      color: var(--borgoña);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+
+    h1::after {
+      content: '';
+      display: block;
+      width: 48px;
+      height: 1px;
+      background-color: var(--oro);
+      margin: 18px auto 0;
+    }
+
+    p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.05rem, 4vw, 1.2rem);
+      line-height: 1.6;
+      color: var(--texto);
+      margin: 6px 0;
+    }
+
+    #mensaje, #mensaje2, #mensaje3 {
+      margin: 12px 0;
+    }
+
+    .botones {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    button {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      border-radius: 0;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    .btn-si {
+      background-color: var(--borgoña);
+      color: #fffdf9;
+      border: 1px solid var(--borgoña);
+    }
+
+    .btn-si:hover {
+      background-color: var(--borgoña-suave);
+      border-color: var(--borgoña-suave);
+    }
+
+    .btn-si:active {
+      background-color: #4a1522;
+    }
+
+    .btn-no {
+      background-color: transparent;
+      color: var(--borgoña-suave);
+      border: none;
+      border-bottom: 1px dashed var(--oro);
+      border-radius: 0;
+      padding: 14px 12px;
+    }
+
+    .btn-no:hover {
+      color: var(--borgoña);
+      border-bottom-style: solid;
+    }
+
+    .btn-no:active {
+      opacity: 0.7;
+    }
+
+    .texto-fijo {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--crema-oscuro);
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(0.95rem, 3.8vw, 1.05rem);
+      color: #7a6a60;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="tarjeta">
+    <h1>¿Puedo ser tu novio?</h1>
+
+    <!-- Mensajes del "Sí" -->
+    <p id="mensaje"  style="display:none;">En mi interior sabía que dirías que sí</p>
+    <p id="mensaje2" style="display:none;">te amo mi niño</p>
+
+    <!-- Mensaje del "No" -->
+    <p id="mensaje3" style="display:none;">POS ya que💜</p>
+
+    <div class="botones">
+      <button class="btn-si" onclick="mostrarMensajeSi()">Sí</button>
+      <button class="btn-no" onclick="mostrarMensajeNo()">No</button>
+    </div>
+
+    <!-- 👇 TEXTO FIJO: edítalo tú aquí, nadie más puede cambiarlo desde el navegador -->
+    <p class="texto-fijo">
+      Léeme<br>
+      Este texto lo editas tú en el código, y nadie más puede cambiarlo.
+    </p>
+
+  </div>
+
+  <script>
+    function mostrarMensajeSi() {
+      document.getElementById("mensaje").style.display  = "block";
+      document.getElementById("mensaje2").style.display = "block";
+      document.getElementById("mensaje3").style.display = "none";
+    }
+
+    function mostrarMensajeNo() {
+      document.getElementById("mensaje3").style.display = "block";
+      document.getElementById("mensaje").style.display  = "none";
+      document.getElementById("mensaje2").style.display = "none";
+    }
+  </script>
+
+</body>
+</html>
